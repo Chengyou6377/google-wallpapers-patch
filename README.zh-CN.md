@@ -1,4 +1,4 @@
-# 在中低端 / 定制 Android 12 设备上跑起 Google 壁纸 v12
+# 在非 Pixel 的 AOSP / 定制 Android 上跑起 Google 壁纸
 
 > ### ⚠️ 本仓库由 AI 生成
 >
@@ -11,6 +11,10 @@
 >
 > 使用 `patch/apply_patch.py` 前请自己读一遍。它会在你的机器上改动 APK 并重新签名。
 > 如果你觉得哪里不对，那大概真的不对。
+
+> **范围说明：** 本仓库的所有工作都是在 **Android 12** 上、针对 Google 壁纸 `12-7813233`
+> 实际完成的。涉及的机制本身不绑定版本，所以思路可以往更高的 Android 版本迁移
+> ——见[关于其他更高的 Android 版本](#关于其他更高的-android-版本)——但偏移量、类名和版本号会变。
 
 > English version: [README.md](README.md)
 

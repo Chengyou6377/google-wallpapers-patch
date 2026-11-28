@@ -1,4 +1,4 @@
-# Google Wallpapers v12 on non-Pixel Android 12
+# Google Wallpapers on non-Pixel Android
 
 > ### ⚠️ AI-generated repository
 >
@@ -14,6 +14,11 @@
 >
 > Read `patch/apply_patch.py` before you run it. It modifies an APK on your machine and
 > re-signs it. If something looks wrong, it probably is.
+
+> **Scope:** all of this was actually worked out on **Android 12**, against Google Wallpapers
+> `12-7813233`. The mechanisms involved are not version-specific, so the approach should carry
+> over to newer releases — see [Beyond Android 12](#beyond-android-12) — but offsets, class
+> names and version numbers will differ.
 
 Making the **Pixel system build** of Google Wallpapers (`12-7813233`) actually usable on
 an OEM Android 12 device — categories, wallpaper grid, preview and *Set wallpaper* all working.
