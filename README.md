@@ -4,14 +4,16 @@
 >
 > **Every file here was written by an AI coding agent**, during a single interactive
 > debugging session, under a human operator's direction. The human supplied the device,
-> the observations, the screenshots and the "that didn't work, try again" feedback; the
+> the observations and the screenshots, and kept saying "that didn't work, try again"; the
 > agent wrote the prose, the script and the analysis.
 >
-> It was **not** hand-authored by a human, and **not** reviewed line-by-line by a human
-> before publication. Nothing here has been validated beyond one physical device.
+> **The operator does not read English.** This file has therefore never been proofread by a
+> human — it is exactly as the agent wrote it. Only the Chinese version
+> ([README.zh-CN.md](README.zh-CN.md)) was reviewed by the operator. If the two versions ever
+> disagree, the Chinese one is the reviewed text.
 >
-> Treat `patch/apply_patch.py` accordingly: read it before you run it. It touches an APK
-> on your machine and re-signs it. If something looks wrong, it probably is.
+> Read `patch/apply_patch.py` before you run it. It modifies an APK on your machine and
+> re-signs it. If something looks wrong, it probably is.
 
 Making the **Pixel system build** of Google Wallpapers (`12-7813233`) actually usable on
 an OEM Android 12 device — categories, wallpaper grid, preview and *Set wallpaper* all working.
@@ -27,9 +29,10 @@ from a Pixel as you can get.
 
 ## Who this is for
 
-**AOSP-based or vendor-modified Android builds where the stock Google wallpaper picker has
-been stripped out or replaced** — the kind of ROM commonly described as "gutted", "de-Googled"
-or "阉割版" (a Chinese term for a build with features cut out). Typical signs that this is you:
+**AOSP-based or vendor-modified Android builds from which the stock Google wallpaper picker
+has been stripped out or replaced** — builds usually described as "de-Googled", "cut-down" or
+"gutted". (The Chinese ROM scene calls such a build 阉割版, literally "a build with parts cut
+off".) Typical signs that this is you:
 
 - no "Wallpaper & style" entry anywhere; Settings → Display only offers the vendor's own picker
 - `com.google.android.apps.wallpaper` missing entirely, or present but pinned to an old
