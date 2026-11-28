@@ -1,0 +1,19 @@
+# never commit binaries
+*.apk
+*.apks
+*.xapk
+*.jar
+*.dex
+*.idsig
+*.keystore
+*.jks
+*.RSA
+*.SF
+
+# scratch
+out/
+signed/
+build/
+*.log
+.DS_Store
+__pycache__/
