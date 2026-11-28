@@ -319,6 +319,18 @@ adb shell settings put global hidden_api_policy null
 
 ---
 
+## 关于其他更高的 Android 版本
+
+本仓库只在 Android 12 上实际做过，但**更高版本的 Android 很可能会遇到同一类问题**：
+hidden API 被拦、没做保护的强转、以及 deep link 会静默跳过分类加载——这三样都不是
+Android 12 独有的机制。
+
+所以如果你在 Android 13 / 14 / 15 / 16 上遇到壁纸选择器缺失、打开后空白或崩溃，
+**这个仓库大概仍然可以作为修改思路参考**：具体的 smali 位置、类名和版本号会变，
+但排查的顺序和改法是可以照搬的。
+
+---
+
 ## 法律
 
 - Google 壁纸是 Google LLC 的专有软件。本仓库**不含**任何谷歌代码、APK 或提取出的资源，

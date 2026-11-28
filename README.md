@@ -350,6 +350,20 @@ adb shell settings put global hidden_api_policy null
 
 ---
 
+## Beyond Android 12
+
+Everything here was actually done on Android 12, but **higher Android releases are likely to
+run into the same class of problem**: the hidden-API denial, the unguarded cast, and the
+deep link that silently skips the category fetch. None of those three are Android-12-specific
+mechanisms.
+
+So if you are on Android 13, 14, 15 or 16 and the wallpaper picker is missing, opens blank, or
+crashes, **this repository is probably still a useful map**: the exact smali offsets, class
+names and version numbers will differ, but the order of investigation and the shape of the fix
+carry over.
+
+---
+
 ## Legal
 
 - Google Wallpapers is proprietary software by Google LLC. This repository contains **no**
