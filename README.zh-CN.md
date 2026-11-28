@@ -108,10 +108,10 @@ Play 商店上这个包的版本**最高只到 `10-6793674`**（versionCode `200
 | 设备 | Android | 说明 |
 |---|---|---|
 | 索尼 NW-A300 音乐播放器（随身听） | 14 (SDK 34) | 也内置同名 `com.google.android.apps.wallpaper`，**是索尼系统自带的应用**（预装在 `/system_ext/priv-app/Wallpaper`），版本 `14-11504307`，**minSdk 34**，装不进 Android 12，只能当参考。同签名 `f4a4`、同样是 Pixel 衍生代码，同样缺 `com.google.android.apps.wallpaper.nexus`。 |
-| 小米 14 | 16 (SDK 36) | v12 能装但完全不可用：MIUI 的 framework 不提供这个 Pixel 构建所假设的 API。未继续排查。 |
+| 小米 14 | 16 (SDK 36) | 装的是 **`16`**（versionCode `200000300`，minSdk/targetSdk 36，经 `com.miui.packageinstaller` 安装），不是 v12。启动即崩：`NoSuchMethodError: No direct method <init>()V in class Landroid/view/DisplayInfo;`，崩在 `DisplayUtils.getRealSize` → `isLargeScreenDevice` → `CustomizationPickerActivity.onCreate`。当时没在那台机器上试过 `hidden_api_policy`，所以未继续排查。 |
 
 **完全没测过**：Pixel 设备（它们不需要这些）、AOSP / GrapheneOS 类 ROM、
-Android 13/14/15 的 OEM 设备、平板、折叠屏。
+Android 13 / 15 的 OEM 设备、平板、折叠屏。
 如果补丁或 `SET_WALLPAPER` 入口在你机器上表现不同，带上你的 `ro.build.fingerprint` 提个 issue 会很有帮助。
 
 ---

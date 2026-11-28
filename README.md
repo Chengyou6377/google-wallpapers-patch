@@ -92,10 +92,10 @@ Everything below was verified on exactly one device. Your mileage may vary wildl
 | Device | Android | Notes |
 |---|---|---|
 | Sony NW-A300 music player (Walkman) | 14 (SDK 34) | Ships the same `com.google.android.apps.wallpaper` **preinstalled by Sony as a system app** (`/system_ext/priv-app/Wallpaper`), at `14-11504307`, **minSdk 34** — cannot be installed on Android 12, so it is only useful as a reference. Same signing key (`f4a4`), same Pixel-derived code, also lacking `com.google.android.apps.wallpaper.nexus`. |
-| Xiaomi 14 | 16 (SDK 36) | v12 installs but is unusable: MIUI's framework does not provide the APIs this Pixel build assumes. Not investigated further. |
+| Xiaomi 14 | 16 (SDK 36) | Ran **`16`** (versionCode `200000300`, minSdk/targetSdk 36, installed via `com.miui.packageinstaller`) — not v12. Crashes on launch with `NoSuchMethodError: No direct method <init>()V in class Landroid/view/DisplayInfo;`, thrown from `DisplayUtils.getRealSize` → `isLargeScreenDevice` → `CustomizationPickerActivity.onCreate`. The hidden-API switch was never tried on that device, so this was not pursued. |
 
 **Not tested at all:** Pixel devices (they don't need any of this),
-AOSP/GrapheneOS-style ROMs, Android 13/14/15 OEM devices, tablets, foldables.
+AOSP/GrapheneOS-style ROMs, OEM builds on Android 13 or 15, tablets, foldables.
 If the patch or the `SET_WALLPAPER` entry point behaves differently for you, an issue
 with your device's exact build string would be genuinely useful.
 
