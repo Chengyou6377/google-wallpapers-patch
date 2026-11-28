@@ -29,17 +29,12 @@ from a Pixel as you can get.
 
 ## Who this is for
 
-**AOSP-based or vendor-modified Android builds from which the stock Google wallpaper picker
-has been stripped out or replaced** — builds usually described as "de-Googled", "cut-down" or
-"gutted". (The Chinese ROM scene calls such a build 阉割版, literally "a build with parts cut
-off".) Typical signs that this is you:
+**AOSP-based or vendor-modified Android builds that have deleted
+`com.google.android.apps.wallpaper` or `com.android.wallpaper`.**
 
-- the **"Wallpaper & personalization" entry never appears**; Settings only offers the
-  vendor's own gallery picker, live wallpapers, or something else entirely
-- the Pixel wallpaper stack is absent: `com.google.android.apps.wallpaper.nexus`,
-  `com.google.pixel.livewallpaper`, `com.google.android.launcher`
-
-This repository exists to get that app back onto such a build and make it actually usable.
+The first is Google's wallpaper picker; the second is AOSP's own. When a ROM builder removes
+them, the device is left without a usable wallpaper picker. This repository puts the app back
+on such a build and makes it actually usable.
 
 Two caveats matter, so they are stated up front:
 

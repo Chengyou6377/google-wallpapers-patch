@@ -27,14 +27,11 @@
 
 ## 适用场景
 
-**适用于那些把原厂谷歌壁纸选择器 / 壁纸修改器阉割掉或替换掉的 AOSP 与修改版 Android**。
-典型特征，中了几条就是对口设备：
+**适用于把 `com.google.android.apps.wallpaper` 或 `com.android.wallpaper` 删除掉的
+AOSP 或修改版 Android。**
 
-- 系统里**没有出现「壁纸与个性化」入口**，只有「显示图库」「动态壁纸」之类，或厂商自定的其他东西
-- 缺少整套 Pixel 壁纸依赖：`com.google.android.apps.wallpaper.nexus`、
-  `com.google.pixel.livewallpaper`、`com.google.android.launcher`
-
-本仓库就是为了把那个 App 装回这类机器、并让它真的能用。
+前者是谷歌的壁纸选择器，后者是 AOSP 自带的壁纸选择器。ROM 作者把它们删掉之后，
+系统里就没有可用的壁纸选择器了。本仓库就是把那个 App 装回这类机器，并让它真的能用。
 
 有两个前提必须先讲清楚：
 
