@@ -33,8 +33,11 @@ from a Pixel as you can get.
 `com.google.android.apps.wallpaper` or `com.android.wallpaper`.**
 
 The first is Google's wallpaper picker; the second is AOSP's own. When a ROM builder removes
-them, the device is left without a usable wallpaper picker. This repository puts the app back
-on such a build and makes it actually usable.
+them, **the gallery is the only place left where you can set a wallpaper**: you cannot give the
+lock screen and the home screen different wallpapers, and you cannot change the Monet
+(dynamic colour) palette — those options need Android 13 or newer.
+
+This repository puts the app back on such a build and makes it actually usable.
 
 Two caveats matter, so they are stated up front:
 
