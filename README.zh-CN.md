@@ -34,9 +34,6 @@
 - 缺少整套 Pixel 壁纸依赖：`com.google.android.apps.wallpaper.nexus`、
   `com.google.pixel.livewallpaper`、`com.google.android.launcher`
 
-另外，在**类原生 Android** 上，「选择壁纸来源」那一栏里是可以显示这个软件的——
-也就是说系统即使没有「壁纸与个性化」入口，它也可能作为可选的壁纸来源出现。
-
 本仓库就是为了把那个 App 装回这类机器、并让它真的能用。
 
 有两个前提必须先讲清楚：

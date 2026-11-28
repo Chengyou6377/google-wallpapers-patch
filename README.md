@@ -39,10 +39,6 @@ off".) Typical signs that this is you:
 - the Pixel wallpaper stack is absent: `com.google.android.apps.wallpaper.nexus`,
   `com.google.pixel.livewallpaper`, `com.google.android.launcher`
 
-On **near-stock ("类原生") Android** the app can also show up in the **wallpaper source** list —
-it appears as one of the places a wallpaper can come from — so it may be selectable even when
-the system has no "Wallpaper & personalization" screen at all.
-
 This repository exists to get that app back onto such a build and make it actually usable.
 
 Two caveats matter, so they are stated up front:
