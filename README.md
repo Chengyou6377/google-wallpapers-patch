@@ -25,6 +25,36 @@ from a Pixel as you can get.
 
 ---
 
+## Who this is for
+
+**AOSP-based or vendor-modified Android builds where the stock Google wallpaper picker has
+been stripped out or replaced** — the kind of ROM commonly described as "gutted", "de-Googled"
+or "阉割版" (a Chinese term for a build with features cut out). Typical signs that this is you:
+
+- no "Wallpaper & style" entry anywhere; Settings → Display only offers the vendor's own picker
+- `com.google.android.apps.wallpaper` missing entirely, or present but pinned to an old
+  version that Play refuses to update
+- the Pixel wallpaper stack is absent: `com.google.android.apps.wallpaper.nexus`,
+  `com.google.pixel.livewallpaper`, `com.google.android.launcher`
+
+This repository exists to get that app back onto such a build and make it actually usable.
+
+Two caveats matter, so they are stated up front:
+
+- **It does not restore system integration.** The app still has no launcher icon, so you
+  start it through `adb` or a shortcut tool (see [Launch](#4-launch)). Vendor entry points —
+  Settings → Wallpaper, long-press the home screen — may keep routing to the vendor picker;
+  this patch does not change that.
+- **The framework APIs have to actually be there.** It works on an Android 12 build whose
+  framework is reasonably complete (the HiBy R4 qualifies). It does **not** help on a build
+  where the APIs themselves are missing — e.g. MIUI on Android 16, where the app installs but
+  is unusable.
+
+If you are on a Pixel, or your device already ships a working "Wallpaper & style" app,
+you do not need any of this.
+
+---
+
 ## TL;DR
 
 Three independent things had to be fixed. Any one of them alone leaves you with a
