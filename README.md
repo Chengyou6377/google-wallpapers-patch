@@ -34,8 +34,8 @@ from a Pixel as you can get.
 
 The first is Google's wallpaper picker; the second is AOSP's own. When a ROM builder removes
 them, **the gallery is the only place left where you can set a wallpaper**: you cannot give the
-lock screen and the home screen different wallpapers, and you cannot change the Monet
-(dynamic colour) palette — those options need Android 13 or newer.
+lock screen and the home screen different wallpapers, and the Monet (dynamic colour) palette
+cannot be changed either (Android 13 or newer only).
 
 This repository puts the app back on such a build and makes it actually usable.
 
