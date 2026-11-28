@@ -30,10 +30,12 @@
 **适用于那些把原厂谷歌壁纸选择器 / 壁纸修改器阉割掉或替换掉的 AOSP 与修改版 Android**。
 典型特征，中了几条就是对口设备：
 
-- 系统里找不到「壁纸和样式」入口，设置 → 显示里只有厂商自己那套壁纸选择器
-- `com.google.android.apps.wallpaper` 完全不存在，或存在但被钉在旧版本、Play 也不给更新
+- 系统里**没有出现「壁纸与个性化」入口**，只有「显示图库」「动态壁纸」之类，或厂商自定的其他东西
 - 缺少整套 Pixel 壁纸依赖：`com.google.android.apps.wallpaper.nexus`、
   `com.google.pixel.livewallpaper`、`com.google.android.launcher`
+
+另外，在**类原生 Android** 上，「选择壁纸来源」那一栏里是可以显示这个软件的——
+也就是说系统即使没有「壁纸与个性化」入口，它也可能作为可选的壁纸来源出现。
 
 本仓库就是为了把那个 App 装回这类机器、并让它真的能用。
 
@@ -78,11 +80,13 @@ Play 商店上这个包的版本**最高只到 `10-6793674`**（versionCode `200
 | 版本 | 渠道 | minSdk | 可用签名 |
 |---|---|---|---|
 | `10-6793674` | Play 商店 | 29 | `f4a4` **和** `c0bf` |
-| `12-7813233` | Pixel 系统镜像 | 31 | 只有 `f4a4` |
+| `12-7813233` | Pixel 系统镜像 | 31 | `f4a4`（没找到 `c0bf` 版） |
 | `14-…`（索尼等） | OEM 预装 | 34 | `f4a4` |
 
 签名 `f4a4` = `SHA-1 f4a4a9d05423b1b691f5aab612d5cec91ae65389`（`CN=wallpaper_picker`）。
-`c0bf` 这条线**只有 v10 才有**，所以「去找 v12 的 c0bf 版」是死路，它不存在。
+`c0bf` **并不是 v10 专属**——更高版本的软件里也找得到带该签名的安装包。
+只是 `12-7813233` 这一版当时没有找到（它似乎只发了 `f4a4`），
+所以「去找 v12 的 c0bf 版」这条思路在当时没能走通，但并不代表这种签名本身只存在于 v10。
 
 ---
 
@@ -94,7 +98,7 @@ Play 商店上这个包的版本**最高只到 `10-6793674`**（versionCode `200
 
 | | |
 |---|---|
-| 设备 | 海贝 R4 播放器（是播放器，不是手机） |
+| 设备 | 海贝 R4 音乐播放器（是音乐播放器，不是手机） |
 | 构建指纹 | `HiBy/R4/R4:12/SKQ1.211006.001/eng.HiBy.20261111.122516:user/dev-keys` |
 | Android | 12 (SDK 31)，`ro.build.type=user`，`ro.debuggable=0` |
 | 屏幕 | 750×1334，密度 320（override 272） |
@@ -106,7 +110,7 @@ Play 商店上这个包的版本**最高只到 `10-6793674`**（versionCode `200
 
 | 设备 | Android | 说明 |
 |---|---|---|
-| 索尼 NW-A300 随身听 | 14 (SDK 34) | 也内置同名 `com.google.android.apps.wallpaper`，但版本是 `14-11504307`，**minSdk 34**，装不进 Android 12，只能当参考。同签名 `f4a4`、同样是 Pixel 衍生代码，同样缺 `com.google.android.apps.wallpaper.nexus`。 |
+| 索尼 NW-A300 音乐播放器（随身听） | 14 (SDK 34) | 也内置同名 `com.google.android.apps.wallpaper`，**是索尼系统自带的应用**（预装在 `/system_ext/priv-app/Wallpaper`），版本 `14-11504307`，**minSdk 34**，装不进 Android 12，只能当参考。同签名 `f4a4`、同样是 Pixel 衍生代码，同样缺 `com.google.android.apps.wallpaper.nexus`。 |
 | 小米 14 | 16 (SDK 36) | v12 能装但完全不可用：MIUI 的 framework 不提供这个 Pixel 构建所假设的 API。未继续排查。 |
 
 **完全没测过**：Pixel 设备（它们不需要这些）、AOSP / GrapheneOS 类 ROM、
@@ -249,8 +253,11 @@ adb shell am start -a android.intent.action.SET_WALLPAPER \
   -n com.google.android.apps.wallpaper/com.android.customization.picker.CustomizationPickerActivity
 ```
 
-这个 App **没有桌面图标**（只有 `MAIN`，没有 `LAUNCHER` 分类），
-所以要用上面的命令，或者用 `Activity Launcher` 之类的工具指向
+**更日常的打开方式**：在系统「设置 → 壁纸」里点「**壁纸与个性化**」，即可进入该界面
+（类原生 Android 上这条路径通常可用；厂商把自己的入口改掉的 ROM 上可能不会再指向它）。
+
+这个 App **本身没有桌面图标**（只有 `MAIN`，没有 `LAUNCHER` 分类），
+所以在入口被厂商改掉的机器上，还是得用上面的命令，或者用 `Activity Launcher` 之类的工具指向
 `com.android.customization.picker.CustomizationPickerActivity`。
 
 ---

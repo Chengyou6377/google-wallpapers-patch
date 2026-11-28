@@ -18,7 +18,7 @@
 Making the **Pixel system build** of Google Wallpapers (`12-7813233`) actually usable on
 an OEM Android 12 device — categories, wallpaper grid, preview and *Set wallpaper* all working.
 
-Written after getting it running on a **HiBy R4** digital audio player
+Written after getting it running on a **HiBy R4** music player
 (Android 12 / SDK 31, `HiBy/R4/R4:12/SKQ1.211006.001`), a device that is about as far
 from a Pixel as you can get.
 
@@ -34,11 +34,14 @@ has been stripped out or replaced** — builds usually described as "de-Googled"
 "gutted". (The Chinese ROM scene calls such a build 阉割版, literally "a build with parts cut
 off".) Typical signs that this is you:
 
-- no "Wallpaper & style" entry anywhere; Settings → Display only offers the vendor's own picker
-- `com.google.android.apps.wallpaper` missing entirely, or present but pinned to an old
-  version that Play refuses to update
+- the **"Wallpaper & personalization" entry never appears**; Settings only offers the
+  vendor's own gallery picker, live wallpapers, or something else entirely
 - the Pixel wallpaper stack is absent: `com.google.android.apps.wallpaper.nexus`,
   `com.google.pixel.livewallpaper`, `com.google.android.launcher`
+
+On **near-stock ("类原生") Android** the app can also show up in the **wallpaper source** list —
+it appears as one of the places a wallpaper can come from — so it may be selectable even when
+the system has no "Wallpaper & personalization" screen at all.
 
 This repository exists to get that app back onto such a build and make it actually usable.
 
@@ -82,7 +85,7 @@ Everything below was verified on exactly one device. Your mileage may vary wildl
 
 | | |
 |---|---|
-| Device | HiBy R4 digital audio player (a music player, not a phone) |
+| Device | HiBy R4 music player (a music player, not a phone) |
 | Build fingerprint | `HiBy/R4/R4:12/SKQ1.211006.001/eng.HiBy.20261111.122516:user/dev-keys` |
 | Android | 12 (SDK 31), `ro.build.type=user`, `ro.debuggable=0` |
 | Display | 750×1334, density 320 (override 272) |
@@ -94,7 +97,7 @@ Everything below was verified on exactly one device. Your mileage may vary wildl
 
 | Device | Android | Notes |
 |---|---|---|
-| Sony NW-A300 Walkman | 14 (SDK 34) | Ships the same `com.google.android.apps.wallpaper`, but as an OEM preinstall at `14-11504307`, **minSdk 34** — cannot be installed on Android 12, so it is only useful as a reference. Same signing key (`f4a4`), same Pixel-derived code, also lacking `com.google.android.apps.wallpaper.nexus`. |
+| Sony NW-A300 music player (Walkman) | 14 (SDK 34) | Ships the same `com.google.android.apps.wallpaper` **preinstalled by Sony as a system app** (`/system_ext/priv-app/Wallpaper`), at `14-11504307`, **minSdk 34** — cannot be installed on Android 12, so it is only useful as a reference. Same signing key (`f4a4`), same Pixel-derived code, also lacking `com.google.android.apps.wallpaper.nexus`. |
 | Xiaomi 14 | 16 (SDK 36) | v12 installs but is unusable: MIUI's framework does not provide the APIs this Pixel build assumes. Not investigated further. |
 
 **Not tested at all:** Pixel devices (they don't need any of this),
@@ -122,12 +125,14 @@ Version map (verified page by page on APKMirror):
 | Version | Channel | minSdk | Signatures available |
 |---|---|---|---|
 | `10-6793674` | Play Store | 29 | `f4a4` **and** `c0bf` |
-| `12-7813233` | Pixel system image | 31 | `f4a4` only |
+| `12-7813233` | Pixel system image | 31 | `f4a4` (no `c0bf` build found) |
 | `14-…` (Sony etc.) | OEM preinstall | 34 | `f4a4` |
 
 Signature `f4a4` = `SHA-1 f4a4a9d05423b1b691f5aab612d5cec91ae65389` (`CN=wallpaper_picker`).
-The `c0bf` line only exists for v10, so "find the c0bf build of v12" is a dead end —
-there isn't one.
+The `c0bf` signature is **not** exclusive to v10 — other, newer releases carry it too. It is
+just that no `c0bf` build of `12-7813233` was found: that release appears to ship only the
+`f4a4` variant. So "grab the c0bf build of v12" got us nowhere, but not because the key itself
+is old.
 
 ### Crash 1: the unchecked cast
 
@@ -276,8 +281,12 @@ adb shell am start -a android.intent.action.SET_WALLPAPER \
   -n com.google.android.apps.wallpaper/com.android.customization.picker.CustomizationPickerActivity
 ```
 
-The app has no launcher icon (`MAIN` without `LAUNCHER`), so use the command above, a
-shortcut tool, or `Activity Launcher` pointed at
+**The everyday way in:** open **Settings → Wallpaper → Wallpaper & personalization**. On
+near-stock Android that usually lands in this app; on ROMs where the vendor rewired the entry
+it may not.
+
+The app itself has no launcher icon (`MAIN` without `LAUNCHER`), so on those builds use the
+command above, a shortcut tool, or `Activity Launcher` pointed at
 `com.android.customization.picker.CustomizationPickerActivity`.
 
 ---
